@@ -37,14 +37,20 @@ public class EmployeeController {
 		return "login";
 	}
 
+//    back to login Page
+	@RequestMapping("loginPage")
+	public String loginPage() {
+
+		return "login";
+	}
+
 	// Validate login credentials and display employee list on success
 	@RequestMapping("login")
-	public String loginEmployee(
-			@RequestParam("username") String un,@RequestParam("password") String ps,Model m) {
+	public String loginEmployee(@RequestParam("username") String un, @RequestParam("password") String ps, Model m) {
 
 		List<Employee> list = esi.checkLoginEmployee(un, ps);
 
-		if (list != null) {
+		if (list != null && !list.isEmpty()) {
 			m.addAttribute("data", list);
 			return "success";
 		} else {

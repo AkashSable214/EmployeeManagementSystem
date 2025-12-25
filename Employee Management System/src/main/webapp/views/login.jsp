@@ -1,92 +1,141 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Employee Login</title>
 
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
-body {
-	font-family: Arial, sans-serif;
-	background-color: #f4f6f8;
-	margin: 0;
-	padding: 0;
-}
+    body {
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+    }
 
-h1 {
-	text-align: center;
-	color: brown;
-	margin-top: 30px;
-}
+    .login-wrapper {
+        perspective: 1200px;
+    }
 
-form {
-	width: 320px;
-	margin: 30px auto;
-	padding: 20px;
-	background-color: #ffffff;
-	border-radius: 6px;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
+    .login-card {
+        width: 420px;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 35px 30px;
+        box-shadow:
+            0 25px 45px rgba(0, 0, 0, 0.25),
+            0 10px 18px rgba(0, 0, 0, 0.15);
+        transform-style: preserve-3d;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
 
-input[type="text"] {
-	width: 100%;
-	padding: 10px;
-	margin-bottom: 15px;
-	border: 1px solid #ccc;
-	border-radius: 4px;
-}
+    .login-card:hover {
+        transform: translateY(-8px);
+        box-shadow:
+            0 35px 55px rgba(0, 0, 0, 0.3),
+            0 15px 25px rgba(0, 0, 0, 0.18);
+    }
 
-input[type="submit"] {
-	width: 100%;
-	padding: 10px;
-	background-color: #007bff;
-	color: #ffffff;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-}
+    .login-title {
+        text-align: center;
+        font-weight: 600;
+        color: #1e3a8a;
+        margin-bottom: 25px;
+    }
 
-input[type="submit"]:hover {
-	background-color: #0056b3;
-}
+    .form-control {
+        border-radius: 10px;
+        padding: 10px 12px;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
 
-label {
-	color: red;
-	display: block;
-	text-align: center;
-	margin-bottom: 10px;
-}
+    .form-control:focus {
+        border-color: #1e3a8a;
+        box-shadow:
+            inset 0 1px 2px rgba(0, 0, 0, 0.08),
+            0 0 0 0.15rem rgba(30, 58, 138, 0.3);
+    }
 
-a {
-	display: block;
-	text-align: center;
-	margin-top: 15px;
-	text-decoration: none;
-	color: #007bff;
-}
+    .btn-login {
+        background: linear-gradient(to bottom, #2563eb, #1e3a8a);
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 500;
+        box-shadow: 0 6px 0 #1e3a8a;
+    }
 
-a:hover {
-	text-decoration: underline;
-}
+    .btn-login:active {
+        transform: translateY(2px);
+        box-shadow: 0 3px 0 #1e3a8a;
+    }
+
+    .register-link a {
+        color: #1e3a8a;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
 </style>
 
 </head>
 <body>
 
-	<h1>Employee Login Form</h1>
+<div class="login-wrapper">
 
-	<label>${msg}</label>
+    <div class="login-card">
 
-	<form action="login" >
-		<input type="text" name="username" placeholder="Enter your username" required>
+        <h4 class="login-title">Employee Login</h4>
 
-		<input type="text" name="password" placeholder="Enter your password" required>
+        <c:if test="${not empty msg}">
+            <div class="alert alert-danger text-center">
+                ${msg}
+            </div>
+        </c:if>
 
-		<input type="submit" value="LOGIN">
-	</form>
+        <form action="login" method="post">
 
-	<a href="registerPage">Register Here</a>
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username"
+                       class="form-control"
+                       placeholder="Enter username" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password" name="password"
+                       class="form-control"
+                       placeholder="Enter password" required>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-login text-white">
+                    Login
+                </button>
+            </div>
+
+        </form>
+
+        <div class="text-center mt-4 register-link">
+            New user?
+            <a href="registerPage">Register here</a>
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
